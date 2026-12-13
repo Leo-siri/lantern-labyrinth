@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Labyrinth — a maze game of keys, oil and shadow guards</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #070d1f; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #game {
+    display: block;
+    width: min(100vw, calc(100vh * 1280 / 800));
+    height: min(100vh, calc(100vw * 800 / 1280));
+    touch-action: none;
+    cursor: pointer;
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="800"
+  aria-label="Lantern Labyrinth: explore a dark maze with a lantern, find brass keys to open the glowing exit, collect lamp oil, and avoid shadow guards. Move with WASD or arrow keys, click corridors or the map to walk, Space for a lantern flare."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script src="./src/config.js"></script>
+<script src="./src/random.js"></script>
+<script src="./src/maze.js"></script>
+<script src="./src/world.js"></script>
+<script src="./src/render.js"></script>
+<script src="./src/input.js"></script>
+<script src="./src/audio.js"></script>
+<script src="./src/shots.js"></script>
+<script src="./src/main.js"></script>
+</body>
+</html>
